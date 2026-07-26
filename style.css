@@ -44,20 +44,20 @@ h1 {
     font-family: "Annie Use Your Telescope", cursive;
     font-weight: 700;
     font-style: normal;
-    padding: 20px;
+    padding: 10px;
     font-size: 80px;
     font-weight: bold;
     width: auto;
-    border-style: solid;
-    border-width: 5px;
-    border-color: rgb(87, 79, 204);
     text-align: center;
-    border-radius: 18px;
-    text-shadow: 2px 2px #244f72;
+    text-shadow: 4px 4px gray;
     position: relative;
     z-index: 1;
-    
-    background-color: #FF8B5E;
+    /* 
+    border-style: solid;
+    border-width: 5px;
+    border-color: black;
+    border-radius: 18px;
+    background-color: #FF8B5E; */
 }
 
 #content {
@@ -83,11 +83,12 @@ h1 {
 #questionAnswer {
     display: flex;
     padding: 10px;
+    padding-bottom: 50px;
     justify-content: center;
 }
 
 #question {
-    font-size: 40px;
+    font-size: 60px;
     }
 
 #submitButton {
@@ -95,11 +96,13 @@ h1 {
     height: 50px;
     font-size: 20px;
     margin-bottom: 0px;
+    margin-right: 5;
     background: linear-gradient(135deg, var(--accent), #fa9065);
     color: white;
     box-shadow: 0 6px 20px var(--accent-glow), 3px 4px 0 #E05A2A;
-    border-radius: 18px;
     border: none;
+    border-radius: 18px;
+    
     
     }
 
@@ -108,7 +111,12 @@ h1 {
     height: 50px;
     font-size: 20px;
     margin-bottom: 0px;
+    margin-left: 5;
     border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), #fa9065);
+    color: white;
+    box-shadow: 0 6px 20px var(--accent-glow), 3px 4px 0 #E05A2A;
+    border: none;
 }
 
 .fact-btn:hover { border-color: var(--yellow); background: #FFFEF5; transform: scale(1.2); }

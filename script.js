@@ -67,11 +67,11 @@ const submitAns = () => {
             attemptsCount++;
             console.log("Correct " + correctCount);
             if (correctCount===12) {
-                                document.querySelector("#feedback").innerHTML="Done! " + correctCount + " out of " + attemptsCount + ".";
+                                document.querySelector("#feedback").innerHTML="Finished! " + correctCount + " out of " + attemptsCount + ".";
                                 document.querySelector("#feedback").style.color="blue";
                                 document.querySelector("#ans").value="";
                                 document.querySelector("#ans").disabled=true;
-                                document.querySelector("#question").innerHTML="Quiz Over!";
+                                document.querySelector("#question").innerHTML="Quiz Over.";
                                 document.querySelector("#submitButton").innerHTML="Restart";
                                 return;
             } else {
