@@ -1,5 +1,4 @@
 //Defining contants and variables.
-let randomNumber;
 let ans;
 let ansNum;
 let praise;
@@ -29,7 +28,7 @@ document.querySelector("#pickFactButton").addEventListener("click", () => {
 
 
 
-//A function to generate a unique multiplier.
+//A function to generate a unique multiplier. It checks which multipliers have been used previously.
 const getUniqueMultiplier = () => {
     do {
         multiplier=Math.floor(Math.random()*12+1);
@@ -39,11 +38,10 @@ const getUniqueMultiplier = () => {
     };
 
 
-//A function to generate the number being multiplied and the question.
+//A function to generate the number being multiplied and display the question.
 const generateQuestion = () => {
     getUniqueMultiplier();
     document.querySelector("#question").innerHTML=fact +' × ' + multiplier + ' =  ';
-    return randomNumber;
 };
 
 //Selecting a fact in the dialogue window. Closes the window, resets the counters and asks a new question.
@@ -52,13 +50,11 @@ document.querySelectorAll(".fact-btn").forEach(button => {
     fact=Number(e.target.dataset.fact);
     console.log(fact);
     document.querySelector("#pickFact").close();
-    correctCount=0;
-    attemptsCount=0;
-    generateQuestion();
+    reset();
     });
 });
 
-
+//Submits the answer and checks if 12 questions have been asked. If they have it finishes if not it asks the next question.
 const submitAns = () => {
         ans=document.querySelector("#ans").value;
         ansNum = Number(ans);
@@ -100,10 +96,10 @@ const submitAns = () => {
     
     };
 
-
+//Changes the submit answer button to a restart button once all questions have been asked.
 const buttonPressed = () => {
     if (correctCount>=12) {
-        location.reload();
+        reset();
     } else {
         submitAns();
     };
@@ -111,7 +107,6 @@ const buttonPressed = () => {
 
 //Function to clear feedback.
 const clearFeedback = () => {
-    document.querySelector("#feedback").style.color="rgb(68, 184, 68)";
     document.querySelector("#feedback").innerHTML="";
 };
 
@@ -124,7 +119,19 @@ const clearAns = () => {
 //Function to disable the answer field when feedback is being displayed.
 const enableInput = () => {
     document.querySelector("#ans").disabled = false;
-}
+};
+
+//A function to reset the quiz. It clears all counts and stored multiplers and activates the answer field.
+const reset = () => {
+    clearFeedback();
+    clearAns();
+    enableInput();
+    correctCount=0;
+    attemptsCount=0;
+    usedMultipliers=[];
+    document.querySelector("#submitButton").innerHTML="Submit";
+    generateQuestion();
+};
 
 //Calling the generate question function.
 generateQuestion();

@@ -74,6 +74,18 @@ h1 {
     background-color: green;
 }
 
+#inOrder {
+    position: relative;
+    top: 5px;
+    left: 5px;
+}
+
+#random {
+    position: relative;
+    top: 5px;
+    left: 5px;
+}
+
 .text {
     padding: 10px;
     font-size: x-large;
@@ -96,7 +108,7 @@ h1 {
     height: 50px;
     font-size: 20px;
     margin-bottom: 0px;
-    margin-right: 5;
+    margin-right: 5px;
     background: linear-gradient(135deg, var(--accent), #fa9065);
     color: white;
     box-shadow: 0 6px 20px var(--accent-glow), 3px 4px 0 #E05A2A;
@@ -111,7 +123,7 @@ h1 {
     height: 50px;
     font-size: 20px;
     margin-bottom: 0px;
-    margin-left: 5;
+    margin-left: 5px;
     border-radius: 18px;
     background: linear-gradient(135deg, var(--accent), #fa9065);
     color: white;
