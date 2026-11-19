@@ -8,8 +8,10 @@ let tryAgainPick
 let correctCount=0;
 let attemptsCount=0;
 let fact=2;
-let multiplier;
+let multiplier=0;
 let usedMultipliers=[];
+let pendingTimer = null;
+let quizMode='random'; //Quiz mode determines the order questions are asked in. Either "in order" or "random".
 const praiseArray=['Well Done', 'Great Work', 'Amazing', 'Brilliant'];
 const tryAgainArray=['Try Again', 'Have Another Go'];
 const timeOut=1000;
@@ -25,9 +27,6 @@ document.querySelector("#pickFactButton").addEventListener("click", () => {
     document.querySelector("#pickFact").showModal();
 }); 
 
-
-
-
 //A function to generate a unique multiplier. It checks which multipliers have been used previously.
 const getUniqueMultiplier = () => {
     do {
@@ -37,11 +36,36 @@ const getUniqueMultiplier = () => {
         return multiplier;
     };
 
+//Generate multipliers in order from 1 to 12.
+const getInOrderMultiplier = () => {
+    if (multiplier<13) {
+     multiplier++;
+     }
+    
+    return multiplier;
+};
+
+document.querySelector("#randomButton").addEventListener("click", () => {
+    quizMode='random';
+    reset();
+});
+
+document.querySelector("#inOrderButton").addEventListener("click", () => {
+    quizMode='inOrder';
+    reset();
+});
+
 
 //A function to generate the number being multiplied and display the question.
 const generateQuestion = () => {
-    getUniqueMultiplier();
-    document.querySelector("#question").innerHTML=fact +' × ' + multiplier + ' =  ';
+    if (quizMode === 'random') {
+        multiplier = getUniqueMultiplier();
+        document.querySelector("#question").innerHTML=fact +' × ' + multiplier + ' =  ';
+        } else if  (quizMode === 'inOrder') {
+            multiplier = getInOrderMultiplier();
+            document.querySelector("#question").innerHTML=fact +' × ' + multiplier + ' =  ';
+        }            
+        
 };
 
 //Selecting a fact in the dialogue window. Closes the window, resets the counters and asks a new question.
@@ -57,6 +81,10 @@ document.querySelectorAll(".fact-btn").forEach(button => {
 //Submits the answer and checks if 12 questions have been asked. If they have it finishes if not it asks the next question.
 const submitAns = () => {
         ans=document.querySelector("#ans").value;
+           if (ans==="") {
+                document.querySelector("#feedback").innerHTML="Enter an answer.";
+                setTimeout(clearFeedback, timeOut);
+            } else {
         ansNum = Number(ans);
         if (ansNum===fact*multiplier) {
             correctCount++;
@@ -69,6 +97,7 @@ const submitAns = () => {
                                 document.querySelector("#ans").disabled=true;
                                 document.querySelector("#question").innerHTML="Quiz Over.";
                                 document.querySelector("#submitButton").innerHTML="Restart";
+//                                document.querySelector("#submitButton").focus();
                                 return;
             } else {
             praisePick=Math.floor(Math.random()*praiseArray.length);
@@ -76,10 +105,10 @@ const submitAns = () => {
             document.querySelector("#feedback").innerHTML=praise;
             document.querySelector("#feedback").style.color="blue";
             document.querySelector("#ans").disabled= true;
-            setTimeout(enableInput, timeOut);
-            setTimeout(clearFeedback, timeOut);
-            setTimeout(clearAns, timeOut);
-            setTimeout(generateQuestion, timeOut);    
+            document.querySelector("#submitButton").disabled= true;
+            pendingTimer = setTimeout(() => {
+                enableInput(); clearFeedback(); clearAns(); generateQuestion(); enableSubmitButton();
+            }, timeOut)
                 }
         } else {
             attemptsCount++;
@@ -89,11 +118,12 @@ const submitAns = () => {
             document.querySelector("#feedback").innerHTML=tryAgain;
             document.querySelector("#feedback").style.color="blue";
             document.querySelector("#ans").disabled = true;
-            setTimeout(enableInput, timeOut);
-            setTimeout(clearFeedback, timeOut);
-            setTimeout(clearAns, timeOut);
+            document.querySelector("#submitButton").disabled= true;
+            pendingTimer = setTimeout(() => {
+                enableInput(); clearFeedback(); clearAns(); enableSubmitButton();
+            }, timeOut)
         };
-    
+    };
     };
 
 //Changes the submit answer button to a restart button once all questions have been asked.
@@ -121,15 +151,22 @@ const enableInput = () => {
     document.querySelector("#ans").disabled = false;
 };
 
+const enableSubmitButton = () => {
+    document.querySelector("#submitButton").disabled = false;
+}
+
 //A function to reset the quiz. It clears all counts and stored multiplers and activates the answer field.
 const reset = () => {
+    clearTimeout(pendingTimer);
     clearFeedback();
-    clearAns();
     enableInput();
+    enableSubmitButton();
+    clearAns();
     correctCount=0;
     attemptsCount=0;
     usedMultipliers=[];
     document.querySelector("#submitButton").innerHTML="Submit";
+    multiplier=0;
     generateQuestion();
 };
 

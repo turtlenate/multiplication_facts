@@ -74,6 +74,13 @@ h1 {
     background-color: green;
 }
 
+.top-buttons {
+    width: 120px;
+    height: 40px;
+    font-size: 20px;
+    margin-bottom: 50px;
+}
+
 #inOrder {
     position: relative;
     top: 5px;
@@ -103,7 +110,7 @@ h1 {
     font-size: 60px;
     }
 
-#submitButton {
+.bottom-buttons {
     width: 150px;
     height: 50px;
     font-size: 20px;
@@ -113,16 +120,19 @@ h1 {
     color: white;
     box-shadow: 0 6px 20px var(--accent-glow), 3px 4px 0 #E05A2A;
     border: none;
-    border-radius: 18px;
-    
-    
-    }
+    border-radius: 18px; 
+}
 
-#pickFactButton {
+#pickFact {
+    align-items: center;
+}
+
+.fact-btn {
+    margin-top: 20px;
     width: 150px;
     height: 50px;
     font-size: 20px;
-    margin-bottom: 0px;
+    margin-bottom: 5px;
     margin-left: 5px;
     border-radius: 18px;
     background: linear-gradient(135deg, var(--accent), #fa9065);
@@ -131,7 +141,17 @@ h1 {
     border: none;
 }
 
-.fact-btn:hover { border-color: var(--yellow); background: #FFFEF5; transform: scale(1.2); }
+#closeDialogue {
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.fact-btn:hover { border-color: var(--yellow); transform: scale(1.2); }
+
+#pickFactInstruction {
+    font-size: 20px;
+    align-items: center;
+}
 
 
 #ans {
@@ -141,7 +161,7 @@ h1 {
     font-size: 40px;
 }
 
-.bottomPage {
+.bottom-page {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -158,7 +178,8 @@ h1 {
     font-weight: 700;
     font-style: normal;
     font-size: 50px;
-    color: rgb(68, 184, 68);
+    color: blue;
+    align-items: center;
 
 }
 
