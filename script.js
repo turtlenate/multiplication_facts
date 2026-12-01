@@ -1,10 +1,9 @@
 //Defining contants and variables.
 let ans;
-let ansNum;
 let praise;
 let praisePick;
-let tryAgain
-let tryAgainPick
+let tryAgain;
+let tryAgainPick;
 let correctCount=0;
 let attemptsCount=0;
 let fact=2;
@@ -21,6 +20,14 @@ document.querySelector("#ans").addEventListener("keydown", function (e) {
     if (e.key === 'Enter')  {
         buttonPressed();
     }
+});
+
+document.querySelector('#closeDialogue').addEventListener("click", () => {
+        document.querySelector("#pickFact").close();
+});
+
+document.querySelector("#submitButton").addEventListener("click", () => {
+        buttonPressed();
 });
 
 document.querySelector("#pickFactButton").addEventListener("click", () => {
@@ -80,12 +87,12 @@ document.querySelectorAll(".fact-btn").forEach(button => {
 
 //Submits the answer and checks if 12 questions have been asked. If they have it finishes if not it asks the next question.
 const submitAns = () => {
-        ans=document.querySelector("#ans").value;
+          ans=document.querySelector("#ans").value;
            if (ans==="") {
                 document.querySelector("#feedback").innerHTML="Enter an answer.";
                 setTimeout(clearFeedback, timeOut);
             } else {
-        ansNum = Number(ans);
+          ansNum = Number(ans);
         if (ansNum===fact*multiplier) {
             correctCount++;
             attemptsCount++;

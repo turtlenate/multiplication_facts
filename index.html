@@ -3,80 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practise your multiplication facts from 2 × to 12 × with the Multiplication Birds.">
     <title>Multiplication Birds</title>
-    <link href="./style.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Annie+Use+Your+Telescope&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="./style.css" rel="stylesheet">
 </head>
 <body>
     <div class="container">
-          <svg class="math-bg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+
+        <!-- Faint times-table sums floating in the sky (decorative only) -->
+        <svg class="math-bg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
             <defs>
-                <pattern id="mathPattern" x="0" y="0" width="300" height="300" patternUnits="userSpaceOnUse">
-                    <!-- Slightly rotated equations -->
-                    <text x="20" y="50" font-family="Arial, sans-serif" font-size="30" fill="#000" opacity="0.06" transform="rotate(-12 20 50)">4 x 6</text>
-                    <text x="160" y="40" font-family="Arial, sans-serif" font-size="24" fill="#000" opacity="0.05">8 x 3</text>
-                    <!-- Isolated answers -->
-                    <text x="40" y="140" font-family="Arial, sans-serif" font-size="40" fill="#000" opacity="0.07">24</text>
-                    <text x="180" y="150" font-family="Arial, sans-serif" font-size="26" fill="#000" opacity="0.05" transform="rotate(8 180 150)">7 x 9</text>
-                    <text x="90" y="230" font-family="Arial, sans-serif" font-size="28" fill="#000" opacity="0.06">12 x 12</text>
-                    <text x="220" y="270" font-family="Arial, sans-serif" font-size="22" fill="#000" opacity="0.05" transform="rotate(-5 220 270)">= 144</text>
+                <pattern id="mathPattern" x="0" y="0" width="320" height="320" patternUnits="userSpaceOnUse">
+                    <text x="20" y="50" font-size="30" opacity="0.35" transform="rotate(-12 20 50)">4 × 6</text>
+                    <text x="170" y="40" font-size="24" opacity="0.3">8 × 3</text>
+                    <text x="40" y="140" font-size="40" opacity="0.4">24</text>
+                    <text x="190" y="150" font-size="26" opacity="0.3" transform="rotate(8 190 150)">7 × 9</text>
+                    <text x="90" y="235" font-size="28" opacity="0.35">12 × 12</text>
+                    <text x="225" y="285" font-size="22" opacity="0.3" transform="rotate(-5 225 285)">= 144</text>
                 </pattern>
             </defs>
-            <!-- Fills the whole SVG with the pattern above -->
             <rect width="100%" height="100%" fill="url(#mathPattern)" />
         </svg>
-    <h1>Multiplication Birds</h1>
-    
-    <div id="content">
-        <button id="inOrderButton" class="top-buttons" type="button">In Order</button>
-            <button id="randomButton" class="top-buttons" type="button">Random</button>
-        
-        <div id="questionAnswer">
-                 
-                    <div id="question"></div>
-                    <input type="text" id="ans">
-                    
+
+        <!-- Rolling hills along the bottom of the page (decorative only) -->
+        <svg class="hills" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path class="hill-back" d="M0 150 C 240 70 480 70 720 140 S 1200 210 1440 110 V320 H0 Z" />
+            <path class="hill-front" d="M0 235 C 300 165 560 195 820 235 S 1260 265 1440 205 V320 H0 Z" />
+        </svg>
+
+        <header class="site-header">
+            <p class="tagline">Multiplication Facts practice</p>
+            <h1>Multiplication <span>Birds</span></h1>
+        </header>
+
+        <main class="stage">
+            <section id="content" class="quiz-card" aria-label="Quiz">
+
+                <div class="mode-picker">
+                    <span class="mode-label" id="modeLabel">Question order</span>
+                    <div class="mode-buttons" role="group" aria-labelledby="modeLabel">
+                        <button id="inOrderButton" class="mode-btn" type="button">In Order</button>
+                        <button id="randomButton" class="mode-btn" type="button">Random</button>
+                    </div>
                 </div>
-        <button id="submitButton" class="bottom-buttons" type="button" onclick="buttonPressed()">Submit</button>
-        <button id="pickFactButton" class="bottom-buttons" type="button">Select Fact</button>
+
+                <div id="questionAnswer">
+                    <div id="question"></div>
+                    <input type="number" id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" autofocus>
+                </div>
+
+                <div class="actions">
+                    <button id="submitButton" class="btn btn-primary" type="button">Submit</button>
+                    <button id="pickFactButton" class="btn btn-secondary" type="button">Select Fact</button>
+                </div>
+
+                <div class="bottom-page">
+                    <p id="feedback" role="status" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <img id="green-parrot" class="bird bird-perched" src="cartoon_kea.svg" alt="Cartoon kea parrot sitting on a rock" width="450">
+            <img id="blue-bird-flying" class="bird bird-flying" src="seabird.svg" alt="Cartoon albatross flying" width="450">
+        </main>
     </div>
 
-        <div class="bottom-page">
-            
-            <h2 id="feedback"></h2>
-        </div>
-
-          <img id="green-parrot" src="cartoon_kea.svg" alt="Cartoon kea parrot on a rock" width="450">
-          <img id="blue-bird-flying" src="seabird.svg" alt="Cartoon albatross flying" width="450">
-
-    </div>
-
-    <dialog id="pickFact">
-        <div id="pickFactInstruction">
-        Select the multiplication fact you would like to practise.
-        </div>
+    <dialog id="pickFact" aria-labelledby="pickFactTitle">
+        <h2 id="pickFactTitle">Choose a Multiplication Fact</h2>
+        <p id="pickFactInstruction">Select the multiplication fact you would like to practise.</p>
         <div id="pickFactButtons">
-        <div>
-        <button id="fact2" class="fact-btn" data-fact="2" type="button">2 ×</button>
-        <button id="fact3" class="fact-btn" data-fact="3" type="button">3 ×</button>
-        <button id="fact4" class="fact-btn" data-fact="4" type="button">4 ×</button>
-        <button id="fact5" class="fact-btn" data-fact="5" type="button">5 ×</button>
+            <button id="fact2" class="fact-btn" data-fact="2" type="button">2 ×</button>
+            <button id="fact3" class="fact-btn" data-fact="3" type="button">3 ×</button>
+            <button id="fact4" class="fact-btn" data-fact="4" type="button">4 ×</button>
+            <button id="fact5" class="fact-btn" data-fact="5" type="button">5 ×</button>
+            <button id="fact6" class="fact-btn" data-fact="6" type="button">6 ×</button>
+            <button id="fact7" class="fact-btn" data-fact="7" type="button">7 ×</button>
+            <button id="fact8" class="fact-btn" data-fact="8" type="button">8 ×</button>
+            <button id="fact9" class="fact-btn" data-fact="9" type="button">9 ×</button>
+            <button id="fact10" class="fact-btn" data-fact="10" type="button">10 ×</button>
+            <button id="fact11" class="fact-btn" data-fact="11" type="button">11 ×</button>
+            <button id="fact12" class="fact-btn" data-fact="12" type="button">12 ×</button>
         </div>
-        <div>
-        <button id="fact6" class="fact-btn" data-fact="6" type="button">6 ×</button>
-        <button id="fact7" class="fact-btn" data-fact="7" type="button">7 ×</button>
-        <button id="fact8" class="fact-btn" data-fact="8" type="button">8 ×</button>
-        <button id="fact9" class="fact-btn" data-fact="9" type="button">9 ×</button>
-        </div>
-        <div>
-        <button id="fact10" class="fact-btn" data-fact="10" type="button">10 ×</button>
-        <button id="fact11" class="fact-btn" data-fact="11" type="button">11 ×</button>
-        <button id="fact12" class="fact-btn" data-fact="12" type="button">12 ×</button>
-        </div>
-        </div>
-        <button id="closeDialogue" commandfor="pickFact" command="close">Close</button>
+        <button id="closeDialogue" class="btn btn-secondary" commandfor="pickFact" command="close" type="button">Close</button>
     </dialog>
 
     <script src="script.js"></script>

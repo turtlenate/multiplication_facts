@@ -1,196 +1,495 @@
-/*
-.annie-use-your-telescope-regular {
-  font-family: "Annie Use Your Telescope", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
-*/
-
+/* ==========================================================
+   Design tokens – change the look of the whole site here
+   ========================================================== */
 :root {
-    --accent: #FF6B35;       
-    --accent-glow: rgba(255, 107, 53, 0.5); 
-    --yellow: #FFD700;       
+    /* Text */
+    --ink: #1d3557;            /* deep navy for headings and numbers */
+    --ink-muted: #557092;      /* softer navy for labels */
+
+    /* Sky and hills */
+    --sky-top: #7cc6f2;
+    --sky-mid: #b6e1fa;
+    --sky-bottom: #e8f6ff;
+    --hill-back: #8fd16f;
+    --hill-front: #4fae55;
+
+    /* Buttons */
+    --primary: #e8590c;        /* kea-wing orange */
+    --primary-dark: #b4450a;
+    --secondary: #e6f3fc;
+    --secondary-dark: #b7d6ec;
+
+    /* Quiz card */
+    --card: #ffffff;
+    --field: #f3f9fe;
+    --field-border: #cfe3f1;
+    --feedback: #1c6fb5;
+
+    --radius-lg: 28px;
+    --radius-md: 16px;
+    --shadow-card: 0 24px 60px -24px rgba(29, 53, 87, 0.55);
+
+    --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+    --font-body: "Nunito", "Segoe UI", sans-serif;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--sky-top);
+}
 
+/* ==========================================================
+   Page background: sky, clouds, number pattern and hills
+   ========================================================== */
 .container {
-    display: grid;
-    width:auto;
-    /* height: 100vh; */
-    gap: 5px;
-    justify-content: center;
-    align-items: center;
-    border-style: solid;
-    border-width: 5px;
-    border-color: black;
-    background: linear-gradient(rgb(118, 222, 248) 75%, green);
-    padding: 10px;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: clamp(1rem, 3vw, 2rem) 16px clamp(2rem, 6vw, 4rem);
     overflow: hidden;
-   }
+    background:
+        radial-gradient(ellipse 220px 60px at 12% 18%, rgba(255, 255, 255, 0.85), transparent 70%),
+        radial-gradient(ellipse 160px 45px at 18% 14%, rgba(255, 255, 255, 0.8), transparent 70%),
+        radial-gradient(ellipse 260px 70px at 86% 30%, rgba(255, 255, 255, 0.75), transparent 70%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
+}
 
 .math-bg {
     position: absolute;
-    top: 0;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.math-bg text {
+    fill: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.hills {
+    position: absolute;
     left: 0;
+    bottom: 0;
     width: 100%;
-    height: 100%;
-    z-index: 0; /* Puts it at the very back */
-    pointer-events: none; /* Ensures clicks pass right through the numbers to your buttons */
+    height: clamp(140px, 30vh, 300px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hill-back  { fill: var(--hill-back); }
+.hill-front { fill: var(--hill-front); }
+
+/* ==========================================================
+   Header
+   ========================================================== */
+.site-header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.tagline {
+    display: inline-block;
+    margin: 0 0 0.5rem;
+    padding: 0.35em 1em;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
 }
 
 h1 {
-    font-family: "Annie Use Your Telescope", cursive;
+    margin: 0;
+    font-family: var(--font-display);
     font-weight: 700;
-    font-style: normal;
-    padding: 10px;
-    font-size: 80px;
-    font-weight: bold;
-    width: auto;
-    text-align: center;
-    text-shadow: 4px 4px gray;
+    font-size: clamp(2.4rem, 7vw, 4.75rem);
+    line-height: 1.05;
+    color: var(--ink);
+    text-shadow: 0 3px 0 rgba(255, 255, 255, 0.8);
+}
+
+h1 span {
+    color: var(--primary);
+}
+
+/* ==========================================================
+   Layout: quiz card in the middle, birds either side
+   ========================================================== */
+.stage {
     position: relative;
     z-index: 1;
-    /* 
-    border-style: solid;
-    border-width: 5px;
-    border-color: black;
-    border-radius: 18px;
-    background-color: #FF8B5E; */
-}
-
-#content {
-    width: auto;
-    border-style: solid;
-    border-width: 5px;
-    border-color: black; 
-    padding: 50px;
-    text-align: center;
-    justify-content: center;
-    border-radius: 18px;
-    position: relative;
-    z-index: 1;
-    background-color: green;
-}
-
-.top-buttons {
-    width: 120px;
-    height: 40px;
-    font-size: 20px;
-    margin-bottom: 50px;
-}
-
-#inOrder {
-    position: relative;
-    top: 5px;
-    left: 5px;
-}
-
-#random {
-    position: relative;
-    top: 5px;
-    left: 5px;
-}
-
-.text {
-    padding: 10px;
-    font-size: x-large;
-    text-align: center;
-}
-
-#questionAnswer {
-    display: flex;
-    padding: 10px;
-    padding-bottom: 50px;
-    justify-content: center;
-}
-
-#question {
-    font-size: 60px;
-    }
-
-.bottom-buttons {
-    width: 150px;
-    height: 50px;
-    font-size: 20px;
-    margin-bottom: 0px;
-    margin-right: 5px;
-    background: linear-gradient(135deg, var(--accent), #fa9065);
-    color: white;
-    box-shadow: 0 6px 20px var(--accent-glow), 3px 4px 0 #E05A2A;
-    border: none;
-    border-radius: 18px; 
-}
-
-#pickFact {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 34rem) 1fr;
+    grid-template-areas: "left card right";
     align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-.fact-btn {
-    margin-top: 20px;
-    width: 150px;
-    height: 50px;
-    font-size: 20px;
-    margin-bottom: 5px;
-    margin-left: 5px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, var(--accent), #fa9065);
-    color: white;
-    box-shadow: 0 6px 20px var(--accent-glow), 3px 4px 0 #E05A2A;
-    border: none;
+.quiz-card   { grid-area: card; }
+.bird-perched { grid-area: left; }
+.bird-flying  { grid-area: right; }
+
+.bird {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 12px 16px rgba(29, 53, 87, 0.18));
 }
 
-#closeDialogue {
-    margin-top: 20px;
-    justify-content: center;
+.bird-perched {
+    max-width: 380px;
+    align-self: end;
+    justify-self: end;
 }
 
-.fact-btn:hover { border-color: var(--yellow); transform: scale(1.2); }
-
-#pickFactInstruction {
-    font-size: 20px;
-    align-items: center;
+.bird-flying {
+    max-width: 400px;
+    align-self: start;
+    justify-self: start;
+    animation: glide 5s ease-in-out infinite;
 }
 
-
-#ans {
-    width: 80px;
-    height: 50px;
-    margin-left: 15px;
-    font-size: 40px;
+@keyframes glide {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-14px) rotate(-2deg); }
 }
 
-.bottom-page {
+/* ==========================================================
+   Quiz card
+   ========================================================== */
+.quiz-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    text-align: center;
+    box-shadow: var(--shadow-card), 0 0 0 6px rgba(255, 255, 255, 0.45);
+}
+
+/* --- Question order chooser --- */
+.mode-picker {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0.5rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.mode-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.mode-buttons {
+    display: inline-flex;
+    gap: 4px;
+    padding: 5px;
+    background: var(--secondary);
+    border-radius: 999px;
+}
+
+.mode-btn {
+    padding: 0.55em 1.3em;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.mode-btn:hover {
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(29, 53, 87, 0.15);
+}
+
+/* --- Question and answer --- */
+#questionAnswer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
+    gap: 0.4em;
+    margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 9vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+#ans {
+    width: 3.4ch;
+    padding: 0.05em 0.15em;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+    background: var(--field);
+    border: 3px solid var(--field-border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#ans:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 5px rgba(232, 89, 12, 0.2);
+}
+
+#ans:disabled {
+    color: var(--ink-muted);
+    background: #f7f9fb;
+}
+
+/* Hide number spinners - Chrome, Safari, Edge, Opera */
+#ans::-webkit-outer-spin-button,
+#ans::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Hide number spinners - Firefox */
+#ans[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* --- Main action buttons --- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+}
+
+.btn {
+    min-width: 9.5rem;
+    padding: 0.75em 1.6em;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background: var(--primary);
+    box-shadow: 0 5px 0 var(--primary-dark);
+}
+
+.btn-secondary {
+    color: var(--ink);
+    background: var(--secondary);
+    box-shadow: 0 5px 0 var(--secondary-dark);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+.btn-primary:hover   { box-shadow: 0 7px 0 var(--primary-dark); }
+.btn-secondary:hover { box-shadow: 0 7px 0 var(--secondary-dark); }
+
+/* Button "presses down" when clicked */
+.btn:active {
+    transform: translateY(4px);
+}
+
+.btn-primary:active   { box-shadow: 0 1px 0 var(--primary-dark); }
+.btn-secondary:active { box-shadow: 0 1px 0 var(--secondary-dark); }
+
+.btn:disabled {
+    cursor: default;
+    filter: saturate(0.6);
+    opacity: 0.75;
+    transform: none;
+}
+
+/* Clear keyboard focus ring for all buttons */
+.btn:focus-visible,
+.mode-btn:focus-visible,
+.fact-btn:focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* --- Feedback message --- */
+.bottom-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.75rem;   /* reserves space so the card doesn't jump */
+    margin-top: 1.25rem;
 }
 
 #feedback {
-    min-height: 80px;
-    max-width: 400px;
-    justify-content: center;
-    margin-top: 0px;
-    padding: 0px;
-    font-family: "Annie Use Your Telescope", cursive;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    line-height: 1.2;
+    /* script.js sets an inline colour of "blue"; this keeps it on-palette */
+    color: var(--feedback) !important;
+}
+
+/* ==========================================================
+   "Select Fact" dialog
+   ========================================================== */
+#pickFact {
+    width: min(34rem, calc(100vw - 32px));
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    color: var(--ink);
+    text-align: center;
+    background: var(--card);
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+#pickFact[open] {
+    animation: pop-in 0.2s ease-out;
+}
+
+#pickFact::backdrop {
+    background: rgba(29, 53, 87, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+#pickFactTitle {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
     font-weight: 700;
-    font-style: normal;
-    font-size: 50px;
-    color: blue;
-    align-items: center;
-
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
 }
 
-#green-parrot {
-    position: absolute;
-    top: 100px;
-    left: 100px;
+#pickFactInstruction {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--ink-muted);
 }
 
-#blue-bird-flying {
-    position: absolute;
-    top: 300px;
-    right: 100px;
+#pickFactButtons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+/* Each times table gets one of four colours, repeating */
+.fact-btn {
+    --c: #e8590c;
+    --c-dark: #b4450a;
+    padding: 0.8rem 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--c);
+    border: none;
+    border-radius: var(--radius-md);
+    box-shadow: 0 5px 0 var(--c-dark);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.fact-btn:nth-child(4n+2) { --c: #2b8a3e; --c-dark: #1e6a2e; }
+.fact-btn:nth-child(4n+3) { --c: #1971c2; --c-dark: #115696; }
+.fact-btn:nth-child(4n+4) { --c: #7048e8; --c-dark: #5233b8; }
+
+.fact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 var(--c-dark);
+}
+
+.fact-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--c-dark);
+}
+
+#closeDialogue {
+    display: block;
+    margin: 0 auto;
+}
+
+/* ==========================================================
+   Smaller screens
+   ========================================================== */
+@media (max-width: 1100px) {
+    .stage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "card card"
+            "left right";
+        justify-items: center;
+        align-items: end;
+        max-width: 40rem;
+    }
+
+    .quiz-card {
+        width: 100%;
+    }
+
+    .bird-perched,
+    .bird-flying {
+        max-width: 260px;
+        justify-self: center;
+        align-self: end;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn {
+        flex: 1;
+        min-width: 0;
+        padding-inline: 0.8em;
+    }
+
+    #pickFactButtons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Respect users who prefer less movement */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
