@@ -162,7 +162,7 @@ h1 span {
     align-self: end;
     justify-self: end;
 }
-*/
+
 
 .bird-flying {
     max-width: 400px;
@@ -171,10 +171,12 @@ h1 span {
     animation: glide 5s ease-in-out infinite;
 }
 
+
 @keyframes glide {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50%      { transform: translateY(-14px) rotate(-2deg); }
 }
+*/
 
 /* ==========================================================
     Nodding Kea
@@ -199,9 +201,9 @@ h1 span {
     ========================================================= */
 
 .seabird { 
-    display: block; 
-    max-width: 100%; 
-    height: auto; 
+    max-width: 400px;
+    align-self: start;
+    justify-self: start; 
 }
 
 #seabird-head { 
