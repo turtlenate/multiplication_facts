@@ -113,10 +113,12 @@ const submitAns = () => {
             document.querySelector("#feedback").style.color="blue";
             document.querySelector("#ans").disabled= true;
             document.querySelector("#submitButton").disabled= true;
+            nodOnceKea();
+            nodOnceSeabird();
             pendingTimer = setTimeout(() => {
                 enableInput(); clearFeedback(); clearAns(); generateQuestion(); enableSubmitButton();
             }, timeOut)
-                }
+            }
         } else {
             attemptsCount++;
             console.log("Attempts " + attemptsCount);
@@ -132,6 +134,26 @@ const submitAns = () => {
         };
     };
     };
+
+//Make the birds nod when the answer is correct.
+const kea = document.getElementById('kea');
+const keaHead = document.getElementById('kea-head');
+
+function nodOnceKea() {
+    if (kea.classList.contains('nodding')) return;
+    kea.classList.add('nodding');
+  }
+  keaHead.addEventListener('animationend', () => kea.classList.remove('nodding'));
+
+const seabird = document.getElementById('seabird');
+const seabirdHead = document.getElementById('seabird-head');
+
+function nodOnceSeabird() {
+    if (seabird.classList.contains('nodding')) return;
+    seabird.classList.add('nodding');
+  }
+  seabirdHead.addEventListener('animationend', () => seabird.classList.remove('nodding'));
+
 
 //Changes the submit answer button to a restart button once all questions have been asked.
 const buttonPressed = () => {
