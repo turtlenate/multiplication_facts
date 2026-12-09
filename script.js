@@ -99,11 +99,11 @@ const submitAns = () => {
             console.log("Correct " + correctCount);
             if (correctCount===12) {
                                 document.querySelector("#ans").style.display = "none";
-                                document.querySelector("#finalFeedback").innerHTML="Finished! " + correctCount + " out of " + attemptsCount + ".";
+                                document.querySelector("#finalFeedback").innerHTML="You scored " + correctCount + " out of " + attemptsCount + ".";
                                 document.querySelector("#finalFeedback").style.color="blue";
                                 document.querySelector("#ans").value="";
                                 document.querySelector("#ans").disabled=true;
-                                document.querySelector("#question").innerHTML="Quiz Over.";
+                                document.querySelector("#question").innerHTML="Finished!";
                                 document.querySelector("#submitButton").innerHTML="Restart";
 //                                document.querySelector("#submitButton").focus();
                                 return;
