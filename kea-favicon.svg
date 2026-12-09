@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="279 112 186 186">
+<defs><clipPath id="badge"><circle cx="372" cy="205" r="93"/></clipPath></defs>
+<circle cx="372" cy="205" r="93" fill="#cfe9f5"/>
+<g clip-path="url(#badge)">
+<path d="M250 330 L170 410 L200 412 L185 432 L272 360 Z" fill="#4f6b2e"/>
+<path d="M252 345 L196 404 L210 404 L268 352 Z" fill="#e8742a"/>
+<ellipse cx="320" cy="300" rx="85" ry="105" fill="#6b8a3a"/>
+<ellipse cx="335" cy="320" rx="52" ry="70" fill="#8aa84c"/>
+<path d="M300 240 Q240 270 250 350 Q262 380 300 395 Q330 330 320 260 Z" fill="#567530"/>
+<path d="M270 372 Q285 382 298 388" fill="none" stroke="#e8742a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="350" cy="185" r="62" fill="#6b8a3a"/>
+<circle cx="372" cy="175" r="17" fill="#ffffff"/>
+<circle cx="377" cy="177" r="11" fill="#2a2420"/>
+<circle cx="381" cy="172" r="4" fill="#ffffff"/>
+<ellipse cx="358" cy="208" rx="10" ry="6" fill="#f2a46b" opacity="0.7"/>
+<path d="M398 168 Q440 160 455 195 Q462 222 440 240 Q445 215 430 205 Q418 200 405 208 Z" fill="#5a5a5e"/>
+<path d="M403 206 Q418 214 430 206 Q428 222 410 222 Z" fill="#3e3e42"/>
+</g>
+</svg>

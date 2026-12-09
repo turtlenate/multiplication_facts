@@ -89,7 +89,7 @@ document.querySelectorAll(".fact-btn").forEach(button => {
 const submitAns = () => {
           ans=document.querySelector("#ans").value;
            if (ans==="") {
-                document.querySelector("#feedback").innerHTML="Enter an answer.";
+                document.querySelector("#questionFeedback").innerHTML="Enter an answer.";
                 setTimeout(clearFeedback, timeOut);
             } else {
           ansNum = Number(ans);
@@ -98,8 +98,9 @@ const submitAns = () => {
             attemptsCount++;
             console.log("Correct " + correctCount);
             if (correctCount===12) {
-                                document.querySelector("#feedback").innerHTML="Finished! " + correctCount + " out of " + attemptsCount + ".";
-                                document.querySelector("#feedback").style.color="blue";
+                                document.querySelector("#ans").style.display = "none";
+                                document.querySelector("#finalFeedback").innerHTML="Finished! " + correctCount + " out of " + attemptsCount + ".";
+                                document.querySelector("#finalFeedback").style.color="blue";
                                 document.querySelector("#ans").value="";
                                 document.querySelector("#ans").disabled=true;
                                 document.querySelector("#question").innerHTML="Quiz Over.";
@@ -109,8 +110,8 @@ const submitAns = () => {
             } else {
             praisePick=Math.floor(Math.random()*praiseArray.length);
             praise=praiseArray[praisePick];
-            document.querySelector("#feedback").innerHTML=praise;
-            document.querySelector("#feedback").style.color="blue";
+            document.querySelector("#questionFeedback").innerHTML=praise;
+            document.querySelector("#questionFeedback").style.color="blue";
             document.querySelector("#ans").disabled= true;
             document.querySelector("#submitButton").disabled= true;
             nodOnceKea();
@@ -124,8 +125,8 @@ const submitAns = () => {
             console.log("Attempts " + attemptsCount);
             tryAgainPick=Math.floor(Math.random()*tryAgainArray.length);
             tryAgain=tryAgainArray[tryAgainPick];
-            document.querySelector("#feedback").innerHTML=tryAgain;
-            document.querySelector("#feedback").style.color="blue";
+            document.querySelector("#questionFeedback").innerHTML=tryAgain;
+            document.querySelector("#questionFeedback").style.color="blue";
             document.querySelector("#ans").disabled = true;
             document.querySelector("#submitButton").disabled= true;
             pendingTimer = setTimeout(() => {
@@ -166,7 +167,8 @@ const buttonPressed = () => {
 
 //Function to clear feedback.
 const clearFeedback = () => {
-    document.querySelector("#feedback").innerHTML="";
+    document.querySelector("#questionFeedback").innerHTML="";
+    document.querySelector("#finalFeedback").innerHTML="";
 };
 
 //Function to clear the answer field.
@@ -179,6 +181,7 @@ const clearAns = () => {
 const enableInput = () => {
     document.querySelector("#ans").disabled = false;
 };
+
 
 const enableSubmitButton = () => {
     document.querySelector("#submitButton").disabled = false;
@@ -197,6 +200,7 @@ const reset = () => {
     document.querySelector("#submitButton").innerHTML="Submit";
     multiplier=0;
     generateQuestion();
+    document.querySelector("#ans").style.display="";
 };
 
 //Calling the generate question function.

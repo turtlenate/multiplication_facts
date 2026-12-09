@@ -377,7 +377,7 @@ h1 span {
     margin-top: 1.25rem;
 }
 
-#feedback {
+.feedback {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
@@ -385,6 +385,10 @@ h1 span {
     line-height: 1.2;
     /* script.js sets an inline colour of "blue"; this keeps it on-palette */
     color: var(--feedback) !important;
+}
+
+#finalFeedback {
+    padding-bottom: clamp(0.75rem, 2.5vw, 1.5rem);
 }
 
 /* ==========================================================
