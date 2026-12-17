@@ -155,6 +155,14 @@ function nodOnceSeabird() {
   }
   seabirdHead.addEventListener('animationend', () => seabird.classList.remove('nodding'));
 
+//Show which mode is selected.
+const showSelectedMode = () => {
+    const inOrderButton = document.querySelector("#inOrderButton");
+    const randomButton = document.querySelector("#randomButton");
+
+    inOrderButton.classList.toggle("selected", quizMode === 'inOrder');
+    randomButton.classList.toggle("selected", quizMode === 'random');
+};
 
 //Changes the submit answer button to a restart button once all questions have been asked.
 const buttonPressed = () => {
@@ -190,6 +198,7 @@ const enableSubmitButton = () => {
 //A function to reset the quiz. It clears all counts and stored multiplers and activates the answer field.
 const reset = () => {
     clearTimeout(pendingTimer);
+    showSelectedMode();
     clearFeedback();
     enableInput();
     enableSubmitButton();
@@ -204,6 +213,7 @@ const reset = () => {
 };
 
 //Calling the generate question function.
+showSelectedMode();
 generateQuestion();
 
 

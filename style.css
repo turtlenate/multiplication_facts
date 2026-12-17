@@ -192,12 +192,12 @@ h1 span {
 
 #seabird-head { 
     transform-box: view-box; 
-    transform-origin: 395px 255px; 
+    transform-origin: 270px 255px; 
 }
 
 .seabird.nodding #seabird-head { animation: seabird-nod 0.8s ease-in-out; }
   
-@keyframes seabird-nod { 50% { transform: translate(0, 8px) rotate(20deg); } }
+@keyframes seabird-nod { 50% { transform: translate(0, 8px) rotate(-20deg); } }
 
 /* ==========================================================
    Quiz card
@@ -251,6 +251,17 @@ h1 span {
 .mode-btn:hover {
     background: #ffffff;
     box-shadow: 0 2px 6px rgba(29, 53, 87, 0.15);
+}
+
+/* Shades the mode selected */
+.mode-btn.selected {
+    color: #ffffff;
+    background: var(--ink);
+    box-shadow: 0 2px 6px rgba(29, 53, 87, 0.25);
+}
+
+.mode-btn.selected:hover {
+    background: var(--ink);
 }
 
 /* --- Question and answer --- */
